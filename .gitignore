@@ -1,0 +1,6 @@
+/target
+/.direnv
+/result
+__pycache__/
+.venv/
+.ruff_cache/

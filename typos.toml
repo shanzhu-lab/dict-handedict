@@ -1,0 +1,10 @@
+[files]
+extend-exclude = ["LICENSES/", "builder/uv.lock"]
+
+[default.extend-words]
+alle = "alle"
+als = "als"
+ein = "ein"
+ist = "ist"
+sie = "sie"
+unter = "unter"

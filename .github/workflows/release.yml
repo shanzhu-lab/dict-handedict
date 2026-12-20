@@ -1,0 +1,13 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+jobs:
+  release:
+    uses: shanzhu-lab/.github/.github/workflows/release.yml@2fc3fbbf5ab2ee4fe3cf5013e9d69977e11ee5c6
+    permissions:
+      contents: write

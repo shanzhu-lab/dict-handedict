@@ -1,0 +1,11 @@
+[package]
+name = "dict-handedict"
+description = "Reads the dict-handedict build: HanDeDict in CEDICT format, each entry with its Zipf frequency"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

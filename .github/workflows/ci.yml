@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    if: github.event_name != 'schedule'
+    uses: shanzhu-lab/.github/.github/workflows/checks.yml@2fc3fbbf5ab2ee4fe3cf5013e9d69977e11ee5c6
+    with:
+      dataset: true
+
+  latest:
+    name: Build against the latest export
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shanzhu-lab/.github/actions/setup@2fc3fbbf5ab2ee4fe3cf5013e9d69977e11ee5c6
+      - name: nix flake check
+        run: nix flake check --override-input handedict github:gugray/HanDeDict --print-build-logs
